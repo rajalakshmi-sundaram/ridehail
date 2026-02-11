@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: ridehail-optimized
+
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ridehail
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 50
+      minimum-idle: 10
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      leak-detection-threshold: 60000
+
+  # JPA & Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    # Crucial: This ensures data.sql runs AFTER Hibernate creates tables
+    defer-datasource-initialization: true 
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region:
+            factory_class: org.hibernate.cache.jcache.internal.JCacheRegionFactory
+        jdbc:
+          batch_size: 50
+          fetch_size: 50
+        generate_statistics: true
+        order_inserts: true
+        order_updates: true
+
+  # SQL Script Initialization
+  sql:
+    init:
+      mode: always
+
+  # Redis Configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 500ms # Reduced so the app doesn't hang when Redis is down
+      lettuce:
+        pool:
+          max-active: 50
+          max-idle: 20
+          min-idle: 5
+          max-wait: 500ms
+
+  # Jackson Configuration
+  jackson:
+    serialization:
+      indent-output: true
+    deserialization:
+      fail-on-unknown-properties: false
+
+# Server Configuration
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json, application/xml, text/html, text/plain
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.gocomet.ridehail: DEBUG
+    org.hibernate.SQL: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Application-specific Business Logic
+app:
+  driver:
+    search-radius-km: 5.0
+    max-drivers-to-check: 10
+    assignment-timeout-seconds: 30
+  cache:
+    trip-ttl-minutes: 30
+    driver-location-ttl-seconds: 10
+    driver-ttl-minutes: 5
+
+# New Relic Configuration
+newrelic:
+  config:
+    app-name: RideHail-Optimized
+    license-key: ${NEW_RELIC_LICENSE_KEY:}
+    distributed-tracing:
+      enabled: true

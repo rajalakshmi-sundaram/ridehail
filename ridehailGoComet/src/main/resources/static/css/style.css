@@ -1,0 +1,171 @@
+/* Global Reset & Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2f5;
+}
+
+/* Layout Containers */
+.app-container {
+    display: flex;
+    width: 950px;
+    height: 620px;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.left-panel {
+    flex: 1.2;
+    background: #000;
+    color: white;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-panel h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #276ef1;
+}
+
+.left-panel p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    line-height: 1.6;
+    z-index: 2;
+}
+
+.car-image {
+    width: 110%;
+    max-width: 420px;
+    margin-top: 30px;
+    transform: translateX(-10%);
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+    z-index: 1;
+}
+
+.right-panel {
+    flex: 1;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+/* Forms & Inputs */
+.field-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    appearance: none;
+    background: #fafafa;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+select:focus {
+    border-color: #276ef1;
+    outline: none;
+    background: #fff;
+}
+
+/* Buttons */
+.btn-request {
+    background: #276ef1;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+}
+
+.btn-request:hover:not(:disabled) {
+    background: #064ad1;
+    transform: translateY(-2px);
+}
+
+.btn-request:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Status Section */
+#rideInfo {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f8f9ff;
+    border-radius: 16px;
+    border-left: 5px solid #276ef1;
+}
+
+.status-badge {
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* Status Color Mapping */
+.REQUESTED { background: #fff3cd; color: #856404; }
+.SEARCHING { background: #cfe2ff; color: #084298; }
+.ASSIGNED { background: #d4edda; color: #155724; }
+.IN_PROGRESS { background: #e0cffc; color: #6610f2; }
+.COMPLETED { background: #e2e3e5; color: #41464b; }
+
+.surge-text {
+    font-size: 0.7rem;
+    color: #dc3545;
+    font-weight: 700;
+    display: block;
+}
+
+.driver-info {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
